@@ -4,9 +4,7 @@ Reconcile one November payroll run for a single electronics store.
 
 **Scenario:** Nexora Electronics, a fictional single-store retailer in Gurugram. Payroll month: November 2025. 48 employees in 4 departments (Sales, Receiving, Cash Desk, Service), 26 scheduled days each.
 
-[Download the Excel workbook](./02_employee_payroll_mis.xlsx) • [Interview guide](./INTERVIEW.md) • [LinkedIn draft](./LINKEDIN-DRAFT.md) • [Audit notes](./AUDIT.md)
-
-![Report preview](./preview.png)
+[Download the Excel workbook](./02_employee_payroll_mis.xlsx)
 
 ## How to use
 

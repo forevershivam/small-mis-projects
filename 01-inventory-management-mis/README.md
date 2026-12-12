@@ -4,9 +4,7 @@ Track closing stock and identify items that need replenishment for a single Guru
 
 **Scenario:** Nexora Electronics, a fictional single-store retailer in Gurugram. Movement period: 1 to 28 January 2025. 48 SKUs across 6 categories (Smartphones, Laptops, Televisions, Refrigerators, Laundry, Air Conditioners).
 
-[Download the Excel workbook](./01_inventory_management_mis.xlsx) • [Interview guide](./INTERVIEW.md) • [LinkedIn draft](./LINKEDIN-DRAFT.md) • [Audit notes](./AUDIT.md)
-
-![Report preview](./preview.png)
+[Download the Excel workbook](./01_inventory_management_mis.xlsx)
 
 ## How to use
 

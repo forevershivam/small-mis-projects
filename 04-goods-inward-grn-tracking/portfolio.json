@@ -9,6 +9,5 @@
     "MIS reporting"
   ],
   "scenario": "Single-store electronics retail (synthetic)",
-  "workbook": "04_goods_inward_grn_tracking.xlsx",
-  "preview": "preview.png"
+  "workbook": "04_goods_inward_grn_tracking.xlsx"
 }

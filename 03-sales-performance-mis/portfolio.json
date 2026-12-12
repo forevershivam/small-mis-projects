@@ -9,6 +9,5 @@
     "MIS reporting"
   ],
   "scenario": "Single-store electronics retail (synthetic)",
-  "workbook": "03_sales_performance_mis.xlsx",
-  "preview": "preview.png"
+  "workbook": "03_sales_performance_mis.xlsx"
 }

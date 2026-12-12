@@ -9,6 +9,5 @@
     "MIS reporting"
   ],
   "scenario": "Single-store electronics retail (synthetic)",
-  "workbook": "02_employee_payroll_mis.xlsx",
-  "preview": "preview.png"
+  "workbook": "02_employee_payroll_mis.xlsx"
 }
