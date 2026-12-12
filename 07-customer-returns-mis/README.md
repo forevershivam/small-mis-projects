@@ -2,7 +2,7 @@
 
 Triage return requests using invoice evidence and a synthetic seven-day store policy.
 
-**Scenario:** Nexora Electronics, a fictional single-store retailer in Gurugram.
+**Scenario:** A fictional single-store electronics retailer in Gurugram.
 
 [Download the Excel workbook](./07_customer_returns_mis.xlsx)
 

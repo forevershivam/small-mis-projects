@@ -2,7 +2,7 @@
 
 Verify dock receipts and isolate damaged or disputed units.
 
-**Scenario:** Nexora Electronics, a fictional single-store retailer in Gurugram. 52 purchase order lines placed in October and November 2025 with 10 suppliers, and 47 goods receipt notes (GRNs) recorded at the dock between 14 October and 2 December 2025. A GRN is the document that records what actually arrived against a PO line.
+**Scenario:** A fictional single-store electronics retailer in Gurugram. 52 purchase order lines placed in October and November 2025 with 10 suppliers, and 47 goods receipt notes (GRNs) recorded at the dock between 14 October and 2 December 2025. A GRN is the document that records what actually arrived against a PO line.
 
 [Download the Excel workbook](./04_goods_inward_grn_tracking.xlsx)
 

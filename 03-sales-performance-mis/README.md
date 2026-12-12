@@ -2,7 +2,7 @@
 
 Compare monthly category sales against target and separate margin pressure from volume shortfalls.
 
-**Scenario:** Nexora Electronics, a fictional single-store retailer in Gurugram. Period: January to March 2025. 620 sales lines across 8 categories (Smartphones, Laptops, Televisions, Refrigerators, Laundry, Air Conditioners, Audio, Small Appliances). 572 lines are completed and 48 are cancelled.
+**Scenario:** A fictional single-store electronics retailer in Gurugram. Period: January to March 2025. 620 sales lines across 8 categories (Smartphones, Laptops, Televisions, Refrigerators, Laundry, Air Conditioners, Audio, Small Appliances). 572 lines are completed and 48 are cancelled.
 
 [Download the Excel workbook](./03_sales_performance_mis.xlsx)
 

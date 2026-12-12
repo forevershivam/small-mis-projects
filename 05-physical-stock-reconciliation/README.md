@@ -2,7 +2,7 @@
 
 Reconcile physical shelf counts against a frozen stock snapshot.
 
-**Scenario:** Nexora Electronics, a fictional single-store retailer in Gurugram.
+**Scenario:** A fictional single-store electronics retailer in Gurugram.
 
 [Download the Excel workbook](./05_physical_stock_reconciliation.xlsx)
 

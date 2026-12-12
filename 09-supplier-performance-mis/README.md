@@ -2,7 +2,7 @@
 
 Score suppliers for on-time, in-full accepted receipts and quality at a fixed review date.
 
-**Scenario:** Nexora Electronics, a fictional single-store retailer in Gurugram.
+**Scenario:** A fictional single-store electronics retailer in Gurugram.
 
 [Download the Excel workbook](./09_supplier_performance_mis.xlsx)
 

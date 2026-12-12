@@ -2,7 +2,7 @@
 
 Convert 28 days of demand, inventory position and lead times into pack-rounded buy suggestions.
 
-**Scenario:** Nexora Electronics, a fictional single-store retailer in Gurugram.
+**Scenario:** A fictional single-store electronics retailer in Gurugram.
 
 [Download the Excel workbook](./08_stock_replenishment_mis.xlsx)
 

@@ -2,7 +2,7 @@
 
 Build a buyer chase list for outstanding and overdue orders.
 
-**Scenario:** Nexora Electronics, a fictional single-store retailer in Gurugram.
+**Scenario:** A fictional single-store electronics retailer in Gurugram.
 
 [Download the Excel workbook](./06_purchase_order_tracking.xlsx)
 

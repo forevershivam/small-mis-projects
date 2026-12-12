@@ -2,7 +2,7 @@
 
 Tie store performance and daily cash close into one practical management report.
 
-**Scenario:** Nexora Electronics, a fictional single-store retailer in Gurugram.
+**Scenario:** A fictional single-store electronics retailer in Gurugram.
 
 [Download the Excel workbook](./10_daily_store_performance_mis.xlsx)
 
