@@ -6,6 +6,10 @@ Build a buyer chase list for outstanding and overdue orders.
 
 [Download the Excel workbook](./06_purchase_order_tracking.xlsx)
 
+## How to use
+
+Open in Excel 365 and start on **MIS Report**. Set the report date in **MIS Report** and check the receipt tie-out. In **PO Status**, filter `OVERDUE`; rank by days overdue and open commitment. Trace a line to **PO Register** and **Receipt Log**.
+
 ## Workbook map
 
 | Tab | Purpose |
@@ -15,16 +19,37 @@ Build a buyer chase list for outstanding and overdue orders.
 | PO Register | 52 synthetic source rows |
 | Receipt Log | 47 synthetic source rows |
 
+## Data dictionary
+
+| Sheet | Column | Meaning |
+|---|---|---|
+| PO Register | PO Line ID / Promised Date | Order-line key and date used to identify overdue lines. |
+| PO Register | Cancelled Units | Units cancelled in the current snapshot, not dated events. |
+| Receipt Log | Accepted Units / Rejected Units | Only accepted units reduce open units. |
+| PO Status | Accepted As Of | Valid accepted receipts through the report date. |
+| PO Status | Pending Units / Open Commitment INR | Remaining open units and their cost; track overreceipts separately. |
+
+## Skills covered
+
+SUMIFS, COUNTIF, COUNTIFS, VLOOKUP, IF, IFERROR, MAX, INT and date-based reporting.
+
 ## Sample results
+
+Values below are saved in the workbook’s **MIS Report**.
 
 | Metric | Result | Meaning |
 |---|---:|---|
 | Report date | 2025-11-22 | Include receipts up to and including this date |
 | Pending units | 264 | After cancellations and accepted receipts |
-| Open commitment INR | 71,63,479 | Pending units at PO unit cost |
+| Open commitment INR | ₹71,63,479 | Pending units at PO unit cost |
 | Overdue lines | 20 | Open lines past promise date |
 | Overdue 8+ days | 12 | Priority supplier chase |
 | Overreceipt units | 0 | Units exceeding net order |
+| Receipt input exceptions | 0 | Duplicate GRN, invalid PO link, date or receipt quantities. |
+| PO input exceptions | 0 | Invalid PO ID, dates, costs or cancelled units. |
+| Accepted receipt tie-out | 0 | Must be zero: valid accepted receipts versus PO allocation. |
+| Future PO lines | 0 | Order date after selected report date. |
+| Overreceived lines | 0 | Review excess accepted units. |
 
 ## Operating decision
 
@@ -36,11 +61,7 @@ Sort overdue lines by age and open commitment value; assign supplier follow-ups.
 - Cancelled units cannot exceed ordered units.
 - Overreceipt must be reviewed separately from pending units.
 
-## Data and refresh
-
-All transaction, stock, supplier, pricing and staffing records are synthetic. Where a person name appears, it is an independently shuffled combination, assigned to a fictional ID. No source identity lists or original transactions are bundled. The data folder contains CSV exports of the synthetic inputs. The spreadsheet uses bounded Excel formulas so it stays responsive. Edit the source input cells to test the scenario. Fixed-size ranges are intentional; when adding records, extend all source checks, build formulas and report ranges together. Sort/filter source records as complete rows, not individual columns. Use Excel 365 to inspect and recalculate the file.
-
-## Upgraded controls
+## Workbook controls
 
 - PO Register checks unique line IDs, dates, integer quantities, cost and cancellation bounds.
 - Receipt Log checks unique GRN ID, valid PO link, receipt date, delivered = accepted + rejected, and a reason for rejected units.
@@ -50,10 +71,8 @@ All transaction, stock, supplier, pricing and staffing records are synthetic. Wh
 
 ## Verification
 
-Independent CSV calculation at 22 November 2025: 264 pending units, ₹7,163,479 commitment, 20 overdue lines. Invalid receipt balance and excess cancellation tests flagged the source records. Original inputs restored after testing.
+Independent CSV calculation at 22 November 2025: 264 pending units, ₹71,63,479 commitment, 20 overdue lines. Invalid receipt balance and excess cancellation tests flagged the source records. Baseline inputs restored after testing.
 
-**Excel skills:** SUMIFS, COUNTIF, COUNTIFS, VLOOKUP, IF, IFERROR, MAX, INT and date-based reporting.
+## Data and refresh
 
-## How to use
-
-Open in Excel 365 Desktop, start at MIS Report, then inspect the calculated and source sheets. Source CSV files are unchanged. Formula-engine testing and independent CSV checks were completed; Excel Desktop was not available for interactive testing. The existing four-sheet structure is preserved.
+The records are synthetic. The `data/` folder contains CSV exports of the input sheets. Filter or sort complete records, not individual columns. When adding rows, extend the affected input checks, calculation formulas and report ranges together. Live interaction in Excel Desktop was not independently tested.

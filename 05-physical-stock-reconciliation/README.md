@@ -6,6 +6,10 @@ Reconcile physical shelf counts against a frozen stock snapshot.
 
 [Download the Excel workbook](./05_physical_stock_reconciliation.xlsx)
 
+## How to use
+
+Open in Excel 365 and start on **MIS Report**. Check the match rate and source exceptions; then filter `INPUT REVIEW`, `NOT COUNTED` and `VARIANCE` in **Reconciliation**. Trace a SKU to **Book Stock** and **Count Log**. On a copy, try a zero recount; zero is a real count.
+
 ## Workbook map
 
 | Tab | Purpose |
@@ -15,15 +19,36 @@ Reconcile physical shelf counts against a frozen stock snapshot.
 | Book Stock | 64 synthetic source rows |
 | Count Log | 60 synthetic source rows |
 
+## Data dictionary
+
+| Sheet | Column | Meaning |
+|---|---|---|
+| Book Stock | Snapshot Date / Book Units | Date and units in the system inventory snapshot. |
+| Count Log | First Count / Recount | Valid recount takes priority, even if zero. |
+| Reconciliation | Unit Variance | Final valid count less book units. |
+| Reconciliation | Signed Value INR / Absolute Value INR | Net adjustment and its magnitude. |
+| Reconciliation | Status | Exact match, variance, no count or held source data. |
+
+## Skills covered
+
+SUMIF, COUNTIF, COUNTIFS, IF, IFERROR, ISNUMBER, INT, ABS and source-level data validation checks.
+
 ## Sample results
+
+Values below are saved in the workbook’s **MIS Report**.
 
 | Metric | Result | Meaning |
 |---|---:|---|
 | Counted SKUs | 60 | Excludes missing counts |
 | Match rate | 78.3% | Exact matches divided by counted SKUs |
 | Not counted | 4 | Awaiting first count |
-| Signed value INR | -94,649 | Net shortage or surplus value |
-| Absolute exposure INR | 3,46,603 | Gross adjustment exposure |
+| Signed value INR | −₹94,649 | Net shortage or surplus value |
+| Absolute exposure INR | ₹3,46,603 | Gross adjustment exposure |
+| Count input exceptions | 0 | Duplicate SKU, invalid count, bin or snapshot date mismatch. |
+| Book input exceptions | 0 | Invalid master record or duplicate SKU. |
+| SKUs on input hold | 0 | Excluded from variance calculations until corrected. |
+| Variance SKUs | 13 | Recount and review these SKUs. |
+| SKU status tie-out | 0 | Must be zero: counted + not counted + on hold. |
 
 ## Operating decision
 
@@ -35,11 +60,7 @@ Prioritize unmatched rows and high-value variances for a recount.
 - A missing count is not equal to zero units.
 - Recount takes precedence when present, including zero.
 
-## Data and refresh
-
-All transaction, stock, supplier, pricing and staffing records are synthetic. Where a person name appears, it is an independently shuffled combination, assigned to a fictional ID. No source identity lists or original transactions are bundled. The data folder contains CSV exports of the synthetic inputs. The spreadsheet uses bounded Excel formulas so it stays responsive. Edit the source input cells to test the scenario. Fixed-size ranges are intentional; when adding records, extend all source checks, build formulas and report ranges together. Sort/filter source records as complete rows, not individual columns. Use Excel 365 to inspect and recalculate the file.
-
-## Upgraded controls
+## Workbook controls
 
 - Book Stock checks unique SKU, valid bin, numeric non-negative integer book units, snapshot date and cost.
 - Count Log validates SKU, assigned bin, same-day snapshot and non-negative integer count/recount. A duplicate or invalid count is held, not added to stock totals. A numeric zero recount is a real count.
@@ -48,10 +69,8 @@ All transaction, stock, supplier, pricing and staffing records are synthetic. Wh
 
 ## Verification
 
-Independent CSV calculation: 60 counted, 47 exact matches, 4 missing, 13 variances, signed value −₹94,649 and absolute exposure ₹346,603. Tested wrong bin (one input exception and one hold) and zero recount (zero final units, variance calculated). Original inputs restored after tests.
+Independent CSV calculation: 60 counted, 47 exact matches, 4 missing, 13 variances, signed value −₹94,649 and absolute exposure ₹3,46,603. Tested wrong bin (one input exception and one hold) and zero recount (zero final units, variance calculated). Baseline inputs restored after tests.
 
-**Excel skills:** SUMIF, COUNTIF, COUNTIFS, IF, IFERROR, ISNUMBER, INT, ABS and source-level data validation checks.
+## Data and refresh
 
-## How to use
-
-Open in Excel 365 Desktop, start at MIS Report, then inspect the calculated and source sheets. Source CSV files are unchanged. Formula-engine testing and independent CSV checks were completed; Excel Desktop was not available for interactive testing. The existing four-sheet structure is preserved.
+The records are synthetic. The `data/` folder contains CSV exports of the input sheets. Filter or sort complete records, not individual columns. When adding rows, extend the affected input checks, calculation formulas and report ranges together. Live interaction in Excel Desktop was not independently tested.

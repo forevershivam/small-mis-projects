@@ -6,6 +6,10 @@ Score suppliers for on-time, in-full accepted receipts and quality at a fixed re
 
 [Download the Excel workbook](./09_supplier_performance_mis.xlsx)
 
+## How to use
+
+Open in Excel 365 and start on **MIS Report**. Set the review date and check mapping exceptions in **MIS Report**. Compare overall and supplier OTIF. In **Line_Check**, review `Fail` rows and trace split deliveries in **Receipts**; assess quality rejects separately.
+
 ## Workbook map
 
 | Tab | Purpose |
@@ -15,7 +19,24 @@ Score suppliers for on-time, in-full accepted receipts and quality at a fixed re
 | PO_Lines | 120 synthetic source rows |
 | Receipts | 113 synthetic source rows |
 
+## Data dictionary
+
+| Sheet | Column | Meaning |
+|---|---|---|
+| PO_Lines | PO Line / Original Due Date | Order-line key and performance deadline. |
+| PO_Lines | Ordered Qty / PO Status | Quantity to fulfill and whether the line was cancelled. |
+| Receipts | Accepted Qty / Rejected Qty | Usable and rejected units per delivery. |
+| Line_Check | Accepted By Due | Units accepted by the earlier of original due date and review date. |
+| Line_Check | Accepted At Review / Rejected At Review | Units accepted or rejected through the selected review date. |
+| Line_Check | OTIF Status | Due non-cancelled lines pass if accepted units by the original due date cover ordered units. |
+
+## Skills covered
+
+SUMIFS, COUNTIF, COUNTIFS, IFERROR, IF, MIN and as-of date filtering.
+
 ## Sample results
+
+Values below are saved in the workbook’s **MIS Report**.
 
 | Metric | Result | Meaning |
 |---|---:|---|
@@ -30,6 +51,8 @@ Score suppliers for on-time, in-full accepted receipts and quality at a fixed re
 | SUP-06 OTIF % | 42.9% | Share; N/A means no due lines |
 | SUP-07 OTIF % | 42.9% | Share; N/A means no due lines |
 | SUP-08 OTIF % | 70.0% | Share; N/A means no due lines |
+| Review date | 2025-03-16 | Edit to change the reporting cut-off. |
+| Receipt mapping exceptions | 0 | Receipt rows without exactly one PO line. |
 
 ## Operating decision
 
@@ -41,18 +64,10 @@ Review poor OTIF only alongside line counts; separately investigate quality reje
 - Split receipts count only when accepted by original due date.
 - Rejected units remain outside accepted totals.
 
+## Workbook controls
+
+Editable review date and receipt mapping checks.
+
 ## Data and refresh
 
-All transaction, stock, supplier, pricing and staffing records are synthetic. Where a person name appears, it is an independently shuffled combination, assigned to a fictional ID. No source identity lists or original transactions are bundled. The data folder contains CSV exports of the synthetic inputs. The spreadsheet uses bounded Excel formulas so it stays responsive. Edit the input cells to test the scenario; if adding rows, copy the build formulas and extend report ranges to include those rows. Use Excel 365 to inspect and recalculate the file.
-
-## Workbook improvements
-
-Editable review date and receipt mapping checks. Source and calculation tabs start at A1 with row-one headers. The MIS Report has a title, Metric / Value / Meaning table and Next action. Recalculated headline metrics match the original cached results (11 of 11).
-
-## How to use
-
-Open in Excel 365 Desktop. Review MIS Report first, then follow the calculated sheets back to the source data. Original CSVs are in `data/`. Extend fixed formula ranges if adding records. No cached Excel errors were found in the upgraded workbook; Desktop Excel interactivity was not tested.
-
-## Final formatting and verification
-
-Arial 10 pt, 14 pt report title, light-grey headers and no frozen panes. The principal report metrics were independently checked against the supplied CSV inputs. The existing bounded formula logic was retained; this is not a fresh adversarial-input audit.
+The records are synthetic. The `data/` folder contains CSV exports of the input sheets. Filter or sort complete records, not individual columns. When adding rows, extend the affected input checks, calculation formulas and report ranges together. Live interaction in Excel Desktop was not independently tested.

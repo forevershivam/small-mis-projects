@@ -6,6 +6,10 @@ Triage return requests using invoice evidence and a synthetic seven-day store po
 
 [Download the Excel workbook](./07_customer_returns_mis.xlsx)
 
+## How to use
+
+Open in Excel 365 and start on **MIS Report**. Review the policy, refund exposure and exceptions in **MIS Report**. Filter decisions in **Return_Check** and trace each case by Sales Line ID to **Sales** and **Return_Log**. Test policy changes on a copy.
+
 ## Workbook map
 
 | Tab | Purpose |
@@ -15,15 +19,38 @@ Triage return requests using invoice evidence and a synthetic seven-day store po
 | Sales | 160 synthetic source rows |
 | Return_Log | 42 synthetic source rows |
 
+## Data dictionary
+
+| Sheet | Column | Meaning |
+|---|---|---|
+| Sales | Sales Line ID / Sale Date | Receipt-line key and purchase date. |
+| Sales | Quantity Sold / Unit Sale INR | Sold units and selling price used for the refund estimate. |
+| Return_Log | Return ID / Requested Qty | Unique request key and units being returned. |
+| Return_Check | Cumulative requests | Total units requested against the same line on or before the return date. |
+| Return_Check | Eligible Refund INR | Eligible quantity times sale price; not a payment record. |
+
+## Skills covered
+
+SUMIFS, COUNTIFS, VLOOKUP, IFERROR, IF, SUMPRODUCT and date/quantity policy checks.
+
 ## Sample results
+
+Values below are saved in the workbook’s **MIS Report**.
 
 | Metric | Result | Meaning |
 |---|---:|---|
 | Return requests | 42 | All requests in the log |
-| Eligible refund exposure (INR) | 6,32,779 | Estimated amount; not cash already paid |
+| Eligible refund exposure (INR) | ₹6,32,779 | Estimated amount; not cash already paid |
 | Unmatched requests | 2 | Needs supporting sales evidence |
 | Quantity review | 2 | Current or cumulative request exceeds quantity |
 | Date review | 17 | Outside fictional seven-day policy |
+| Return input exceptions | 0 | Duplicate ID, invalid date or requested units. |
+| Policy window (days) | 7 | Fictional store policy; adjust only for scenario testing. |
+| Sales input exceptions | 0 | Duplicate sales line, invalid date, quantity or price. |
+| Input review requests | 0 | Hold until source data is corrected. |
+| Eligible requests | 21 | Requests passing source, quantity and date checks. |
+| Request status tie-out | 0 | Must be zero: all requests assigned to one decision. |
+| Refund tie-out INR | ₹0 | Must be zero: eligible units multiplied by sale price. |
 
 ## Operating decision
 
@@ -35,11 +62,7 @@ Prioritise unmatched receipts and excess quantities; review out-of-window claims
 - Check requests cannot exceed originally sold units.
 - Compare refunds with eligible quantities × selling price.
 
-## Data and refresh
-
-All transaction, stock, supplier, pricing and staffing records are synthetic. Where a person name appears, it is an independently shuffled combination, assigned to a fictional ID. No source identity lists or original transactions are bundled. The data folder contains CSV exports of the synthetic inputs. The spreadsheet uses bounded Excel formulas so it stays responsive. Edit the source input cells to test the scenario. Fixed-size ranges are intentional; when adding records, extend all source checks, build formulas and report ranges together. Sort/filter source records as complete rows, not individual columns. Use Excel 365 to inspect and recalculate the file.
-
-## Upgraded controls
+## Workbook controls
 
 - Sales checks unique invoice-line IDs, valid sales dates, positive integer quantities and non-negative unit price.
 - Return_Log checks unique return IDs, valid dates and positive integer requested units. Duplicate requests are held before refund; unknown sales lines are classified as unmatched.
@@ -49,10 +72,8 @@ All transaction, stock, supplier, pricing and staffing records are synthetic. Wh
 
 ## Verification
 
-Independent CSV calculation: 42 requests, 21 eligible, 2 unmatched, 2 quantity review, 17 date review and ₹632,779 estimated eligible refund exposure. Tested duplicate return IDs (both held) and reversed source order (same refund exposure and zero status tie-out). Original inputs restored after testing.
+Independent CSV calculation: 42 requests, 21 eligible, 2 unmatched, 2 quantity review, 17 date review and ₹6,32,779 estimated eligible refund exposure. Tested duplicate return IDs (both held) and reversed source order (same refund exposure and zero status tie-out). Baseline inputs restored after testing.
 
-**Excel skills:** SUMIFS, COUNTIFS, VLOOKUP, IFERROR, IF, SUMPRODUCT and date/quantity policy checks.
+## Data and refresh
 
-## How to use
-
-Open in Excel 365 Desktop, start at MIS Report, then inspect the calculated and source sheets. Source CSV files are unchanged. Formula-engine testing and independent CSV checks were completed; Excel Desktop was not available for interactive testing. The existing four-sheet structure is preserved.
+The records are synthetic. The `data/` folder contains CSV exports of the input sheets. Filter or sort complete records, not individual columns. When adding rows, extend the affected input checks, calculation formulas and report ranges together. Live interaction in Excel Desktop was not independently tested.

@@ -36,7 +36,7 @@ Track closing stock and identify items that need replenishment for a single Guru
 
 ## Skills covered
 
-`SUMIFS`, `COUNTIF`, `SUMPRODUCT`, `INDEX`, `SMALL`, `MOD`, nested `IF`, conditional formatting, freeze panes, separate input / calculation / report sheets, and reconciliation checks.
+`SUMIFS`, `COUNTIF`, `SUMPRODUCT`, `INDEX`, `SMALL`, `MOD`, nested `IF`, conditional formatting, separate input / calculation / report sheets, and reconciliation checks.
 
 ## Sample results
 
@@ -64,4 +64,4 @@ Filter out-of-stock first, then review items at or below reorder point. Validate
 
 ## Data and refresh
 
-All transaction, stock and pricing records are synthetic. The `data/` folder contains CSV exports of the two input sheets. Formulas are bounded (Movements rows 6 to 300, SKU rows 6 to 53) so the workbook stays responsive. If you add rows, copy the Stock_Build formulas down and extend the ranges in MIS Report and Exception_Queue. Use Excel 365 to inspect and recalculate the file. Interactive recalculation in desktop Excel and compatibility with other spreadsheet apps were not independently tested for this revision.
+All transaction, stock and pricing records are synthetic. The `data/` folder contains CSV exports of the two input sheets. Formulas are bounded (Movements rows 2–296, SKU_Input rows 2–49) so the workbook stays responsive. If you add rows, copy the Stock_Build formulas down and extend the ranges in MIS Report and Exception_Queue. Use Excel 365 to inspect and recalculate the file. Interactive recalculation in desktop Excel and compatibility with other spreadsheet apps were not independently tested for this revision.

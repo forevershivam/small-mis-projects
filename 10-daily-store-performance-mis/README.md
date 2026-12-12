@@ -6,6 +6,10 @@ Tie store performance and daily cash close into one practical management report.
 
 [Download the Excel workbook](./10_daily_store_performance_mis.xlsx)
 
+## How to use
+
+Open in Excel 365 and start on **MIS Report**. Review target attainment, weighted conversion and the separate tender, cash and date exception counts. Trace a flagged **Daily_Check** date to **Daily_Input** and **Tender_Log**. Test a cash drop on a copy.
+
 ## Workbook map
 
 | Tab | Purpose |
@@ -15,15 +19,33 @@ Tie store performance and daily cash close into one practical management report.
 | Daily_Input | 62 synthetic source rows |
 | Tender_Log | 62 synthetic source rows |
 
+## Data dictionary
+
+| Sheet | Column | Meaning |
+|---|---|---|
+| Daily_Input | Gross Sales INR / Returns INR | Tax-inclusive billings and refunds used to calculate net sales. |
+| Daily_Input | Footfall / Bills | Denominator and numerator of weighted conversion. |
+| Tender_Log | Cash Sales INR / Card Sales INR / UPI Sales INR | Tenders to compare with same-day gross sales. |
+| Tender_Log | Opening Float INR / Cash Refunds INR / Cash Drop INR | Drawer movements used to calculate expected closing cash. |
+| Daily_Check | Tender Difference INR | Recorded tenders less gross sales. |
+| Daily_Check | Cash Variance INR | Counted drawer cash less expected closing cash. |
+
+## Skills covered
+
+VLOOKUP, COUNTIF, IFERROR, IF, OR and weighted conversion.
+
 ## Sample results
+
+Values below are saved in the workbook’s **MIS Report**.
 
 | Metric | Result | Meaning |
 |---|---:|---|
-| Net sales (INR) | 86,43,148 | Gross sales less refunds; tax inclusive |
+| Net sales (INR) | ₹86,43,148 | Gross sales less refunds; tax inclusive |
 | Target attainment % | 85.3% | Share across the period |
 | Weighted conversion % | 26.0% | Bills / visitors, not average daily rates |
 | Tender exception days | 5 | Payments versus daily gross billings |
 | Cash exception days | 6 | Drawer count versus expected cash |
+| Date mapping exceptions | 0 | Daily source date missing or duplicated in tender log. |
 
 ## Operating decision
 
@@ -35,18 +57,10 @@ Investigate tender mismatches and cash variances separately, then discuss target
 - Sales and tender reconciliation use the same GST-inclusive basis.
 - Cash drops reduce expected closing drawer but do not reduce revenue.
 
+## Workbook controls
+
+Date-based tender lookups and date mapping controls.
+
 ## Data and refresh
 
-All transaction, stock, supplier, pricing and staffing records are synthetic. Where a person name appears, it is an independently shuffled combination, assigned to a fictional ID. No source identity lists or original transactions are bundled. The data folder contains CSV exports of the synthetic inputs. The spreadsheet uses bounded Excel formulas so it stays responsive. Edit the input cells to test the scenario; if adding rows, copy the build formulas and extend report ranges to include those rows. Use Excel 365 to inspect and recalculate the file.
-
-## Workbook improvements
-
-Date-based tender lookups and date mapping controls. Source and calculation tabs start at A1 with row-one headers. The MIS Report has a title, Metric / Value / Meaning table and Next action. Recalculated headline metrics match the original cached results (5 of 5).
-
-## How to use
-
-Open in Excel 365 Desktop. Review MIS Report first, then follow the calculated sheets back to the source data. Original CSVs are in `data/`. Extend fixed formula ranges if adding records. No cached Excel errors were found in the upgraded workbook; Desktop Excel interactivity was not tested.
-
-## Final formatting and verification
-
-Arial 10 pt, 14 pt report title, light-grey headers and no frozen panes. The principal report metrics were independently checked against the supplied CSV inputs. The existing bounded formula logic was retained; this is not a fresh adversarial-input audit.
+The records are synthetic. The `data/` folder contains CSV exports of the input sheets. Filter or sort complete records, not individual columns. When adding rows, extend the affected input checks, calculation formulas and report ranges together. Live interaction in Excel Desktop was not independently tested.
