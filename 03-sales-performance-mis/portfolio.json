@@ -1,0 +1,14 @@
+{
+  "title": "Sales Performance MIS",
+  "slug": "sales-performance-mis",
+  "description": "Compare monthly category sales against target and separate margin pressure from volume shortfalls.",
+  "tools": [
+    "Microsoft Excel",
+    "SUMIFS / SUM / COUNTIF",
+    "Weighted margin analysis",
+    "MIS reporting"
+  ],
+  "scenario": "Single-store electronics retail (synthetic)",
+  "workbook": "03_sales_performance_mis.xlsx",
+  "preview": "preview.png"
+}

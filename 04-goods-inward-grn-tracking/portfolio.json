@@ -1,0 +1,14 @@
+{
+  "title": "Goods Inward & GRN Tracking",
+  "slug": "goods-inward-grn-tracking",
+  "description": "Verify dock receipts and isolate damaged or disputed units.",
+  "tools": [
+    "Microsoft Excel",
+    "SUMIFS / COUNTIF",
+    "INDEX / MATCH",
+    "MIS reporting"
+  ],
+  "scenario": "Single-store electronics retail (synthetic)",
+  "workbook": "04_goods_inward_grn_tracking.xlsx",
+  "preview": "preview.png"
+}
